@@ -1,16 +1,33 @@
-
-import React from 'react';
+import React, { useRef } from 'react';
+import './SearchBar.css';
 
 export default function SearchBar({ searchTerm, setSearchTerm }) {
+  const inputRef = useRef(null);
+
   return (
-    <div className="search-bar">
+    <div className="search-bar" role="search">
+      <span className="search-bar__icon" aria-hidden="true">🔍</span>
       <input
-        type="text"
-        placeholder="Search for a movie (e.g., Inception)..."
+        ref={inputRef}
+        id="movie-search-input"
+        type="search"
+        className="search-bar__input"
+        placeholder="Search any movie, e.g. Inception…"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
-        style={{ width: '100%', padding: '10px', fontSize: '16px' }}
+        autoComplete="off"
+        spellCheck="false"
+        aria-label="Search for movies"
       />
+      {searchTerm && (
+        <button
+          className="search-bar__clear"
+          onClick={() => { setSearchTerm(''); inputRef.current?.focus(); }}
+          aria-label="Clear search"
+        >
+          ✕
+        </button>
+      )}
     </div>
   );
 }

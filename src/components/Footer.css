@@ -1,0 +1,60 @@
+/* ─── Footer ────────────────────────────────────────────── */
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 40px 0 28px;
+  margin-top: auto;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+.footer__brand { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+.footer__logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: color var(--transition);
+}
+.footer__logo:hover { color: var(--accent); }
+
+.footer__tagline {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.footer__link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+.footer__link:hover, .footer__link.active {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.footer__copy {
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  margin: 0;
+}

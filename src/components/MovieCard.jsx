@@ -1,29 +1,40 @@
-
 import React from 'react';
+import './MovieCard.css';
+
+const PLACEHOLDER = 'https://placehold.co/200x300/161b22/5a6377?text=No+Poster';
 
 export default function MovieCard({ movie, toggleWatchlist, isWatchlisted }) {
+  const poster = movie.Poster && movie.Poster !== 'N/A' ? movie.Poster : PLACEHOLDER;
+
   return (
-    <div style={{ border: '1px solid #ccc', padding: '10px', margin: '10px', width: '200px' }}>
-      <img 
-        src={movie.Poster !== "N/A" ? movie.Poster : "https://via.placeholder.com/200x300"} 
-        alt={movie.Title} 
-        style={{ width: '100%', height: '300px', objectFit: 'cover' }}
-      />
-      <h3>{movie.Title}</h3>
-      <p>Year: {movie.Year}</p>
-      <button 
-        onClick={() => toggleWatchlist(movie)}
-        style={{ 
-          backgroundColor: isWatchlisted ? '#ff4d4d' : '#4CAF50', 
-          color: 'white', 
-          padding: '8px', 
-          border: 'none', 
-          cursor: 'pointer',
-          width: '100%'
-        }}
-      >
-        {isWatchlisted ? 'Remove from Watchlist' : 'Add to Watchlist'}
-      </button>
-    </div>
+    <article className="movie-card card" id={`movie-${movie.imdbID}`}>
+      <div className="movie-card__poster-wrap">
+        <img
+          className="movie-card__poster"
+          src={poster}
+          alt={`${movie.Title} poster`}
+          loading="lazy"
+        />
+        <div className="movie-card__overlay">
+          <span className="badge badge-accent">{movie.Type || 'movie'}</span>
+        </div>
+      </div>
+
+      <div className="movie-card__body">
+        <h3 className="movie-card__title" title={movie.Title}>
+          {movie.Title}
+        </h3>
+        <p className="movie-card__year">{movie.Year}</p>
+
+        <button
+          id={`watchlist-btn-${movie.imdbID}`}
+          className={`btn movie-card__btn ${isWatchlisted ? 'btn-danger' : 'btn-primary'}`}
+          onClick={() => toggleWatchlist(movie)}
+          aria-label={isWatchlisted ? `Remove ${movie.Title} from watchlist` : `Add ${movie.Title} to watchlist`}
+        >
+          {isWatchlisted ? '✕ Remove' : '＋ Watchlist'}
+        </button>
+      </div>
+    </article>
   );
 }

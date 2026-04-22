@@ -1,0 +1,54 @@
+/* ─── SearchBar ─────────────────────────────────────────── */
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  overflow: hidden;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.search-bar__icon {
+  flex-shrink: 0;
+  padding: 0 14px 0 18px;
+  font-size: 1.1rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.search-bar__input {
+  flex: 1;
+  padding: 14px 12px 14px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  min-width: 0;
+}
+
+.search-bar__input::placeholder { color: var(--text-faint); }
+
+/* Remove browser default search clear button */
+.search-bar__input::-webkit-search-cancel-button { display: none; }
+
+.search-bar__clear {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color var(--transition);
+  line-height: 1;
+}
+.search-bar__clear:hover { color: var(--accent); }
