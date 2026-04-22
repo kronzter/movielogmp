@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – MovieLog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Login to MovieLog</h1>
+    <p>Access your account securely 🎬</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="movie-detail">
+
+<form method="post" id="loginForm" novalidate>
+    <div class="field-group">
+        <label for="loginEmail"><b>Email Address</b></label>
+        <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+        >
+        <span id="loginEmailError" class="error-msg"></span>
+    </div>
+
+    <div class="field-group">
+        <label for="loginPassword"><b>Password</b></label>
+        <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            minlength="8"
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}"
+            title="Password must be at least 8 characters long and include uppercase, lowercase, number, and special character."
+            autocomplete="current-password"
+            placeholder="Enter your password"
+        >
+        <span id="loginPasswordError" class="error-msg"></span>
+    </div>
+
+    <div class="button-group">
+        <button type="submit" class="btn-submit">Login</button>
+        <button type="button" id="loginResetBtn" class="btn-reset">Reset</button>
+    </div>
+</form>
+
+<p class="password-hint">
+Password must contain at least 8 characters, including uppercase, lowercase, number, and special character.
+</p>
+
+</section>
+
+<footer>
+<p>&copy;  MovieLog</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
